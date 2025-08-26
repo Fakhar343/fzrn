@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Expense Tracker</title>
+  <link rel="stylesheet" href="ExpTrkr.css" />
+  
+</head>
+<body>
+  <h1>Expense Tracker</h1>
+
+  <form id="expense-form">
+    <input type="text" id="description" placeholder="Description" required />
+    <input type="number" id="amount" placeholder="Amount" required min="0.01" step="0.01" />
+    <input type="date" id="date" required />
+    <select id="category">
+      <option value="Food">Food</option>
+      <option value="Transport">Transport</option>
+      <option value="Utilities">Utilities</option>
+      <option value="Other">Other</option>
+    </select>
+    <button type="submit">Add Expense</button>
+  </form>
+
+  <div class="filter">
+    <label for="filter-category">Filter by Category:</label>
+    <select id="filter-category">
+      <option value="All">All</option>
+      <option value="Food">Food</option>
+      <option value="Transport">Transport</option>
+      <option value="Utilities">Utilities</option>
+      <option value="Other">Other</option>
+    </select>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Date <button id="sort-date">⇅</button></th>
+        <th>Description</th>
+        <th>Amount <button id="sort-amount">⇅</button></th>
+        <th>Category</th>
+      </tr>
+    </thead>
+    <tbody id="expense-table"></tbody>
+  </table>
+
+  <div>Total: Rs. <span id="total">0</span></div>
+
+  <h2>Expense Chart</h2>
+  <div id="chart" style="height:200px;"></div>
+<script src="ExpTrkr.js"></script>
+  
+</body>
+</html>
